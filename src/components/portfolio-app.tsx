@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "next-themes";
 import {
@@ -85,6 +85,9 @@ const navTargets = [
   "#contact",
 ];
 
+const languageCodes = languages.map((item) => item.code);
+const visualModeIds = visualModes.map((item) => item.id);
+
 function useMediaQuery(query: string) {
   const subscribe = useCallback(
     (onStoreChange: () => void) => {
@@ -101,35 +104,56 @@ function useMediaQuery(query: string) {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
+function useStoredPreference<T extends string>(key: string, fallback: T, values: readonly T[]) {
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      if (typeof window === "undefined") {
+        return () => undefined;
+      }
+
+      window.addEventListener("storage", onStoreChange);
+      return () => window.removeEventListener("storage", onStoreChange);
+    },
+    [],
+  );
+  const getSnapshot = useCallback(() => {
+    if (typeof window === "undefined") {
+      return fallback;
+    }
+
+    const saved = window.localStorage.getItem(key) as T | null;
+    return saved && values.includes(saved) ? saved : fallback;
+  }, [fallback, key, values]);
+  const getServerSnapshot = useCallback(() => fallback, [fallback]);
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
 export function PortfolioApp() {
-  const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window === "undefined") {
-      return "en";
-    }
-
-    const savedLanguage = window.localStorage.getItem(STORAGE_KEYS.language) as Language | null;
-    return savedLanguage && languages.some((item) => item.code === savedLanguage) ? savedLanguage : "en";
-  });
-  const [visualMode, setVisualMode] = useState<VisualMode>(() => {
-    if (typeof window === "undefined") {
-      return "modern";
-    }
-
-    const savedMode = window.localStorage.getItem(STORAGE_KEYS.visualMode) as VisualMode | null;
-    return savedMode && visualModes.some((item) => item.id === savedMode) ? savedMode : "modern";
-  });
+  const storedLanguage = useStoredPreference(STORAGE_KEYS.language, "en" as Language, languageCodes);
+  const storedVisualMode = useStoredPreference(STORAGE_KEYS.visualMode, "modern" as VisualMode, visualModeIds);
+  const [languageOverride, setLanguageOverride] = useState<Language | null>(null);
+  const [visualModeOverride, setVisualModeOverride] = useState<VisualMode | null>(null);
+  const language = languageOverride ?? storedLanguage;
+  const visualMode = visualModeOverride ?? storedVisualMode;
   const { resolvedTheme, setTheme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [proofMode, setProofMode] = useState(false);
+  const mounted = useSyncExternalStore(
+    useCallback(() => () => undefined, []),
+    () => true,
+    () => false,
+  );
 
   const updateLanguage = useCallback((nextLanguage: Language) => {
-    setLanguage(nextLanguage);
+    setLanguageOverride(nextLanguage);
     window.localStorage.setItem(STORAGE_KEYS.language, nextLanguage);
   }, []);
 
   const updateVisualMode = useCallback((nextMode: VisualMode) => {
-    setVisualMode(nextMode);
+    setVisualModeOverride(nextMode);
     window.localStorage.setItem(STORAGE_KEYS.visualMode, nextMode);
   }, []);
 
@@ -155,6 +179,9 @@ export function PortfolioApp() {
 
   useEffect(() => {
     function handleScroll() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      setScrollProgress(Math.min(1, Math.max(0, progress)));
       setShowScrollTop(window.scrollY > 560);
     }
 
@@ -164,7 +191,7 @@ export function PortfolioApp() {
   }, []);
 
   const copy = translations[language];
-  const theme = resolvedTheme ?? "dark";
+  const theme = mounted ? resolvedTheme ?? "dark" : "dark";
 
   return (
     <main className={cn("portfolio-root", `mode-${visualMode}`, theme === "light" && "theme-light", proofMode && "proof-mode")}>
@@ -217,14 +244,17 @@ export function PortfolioApp() {
         <motion.button
           className="scroll-top-button"
           type="button"
+          style={{ "--scroll-progress": `${scrollProgress * 360}deg` } as CSSProperties}
           aria-label={uiText.ariaScrollTop[language]}
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           exit={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <ArrowUp size={18} />
-          <span>{uiText.top[language]}</span>
+          <span className="scroll-top-content">
+            <ArrowUp size={18} />
+            <span>{uiText.top[language]}</span>
+          </span>
         </motion.button>
       ) : null}
     </main>
@@ -432,12 +462,18 @@ function Hero({
         </div>
         <p className="hero-intro">{copy.intro}</p>
 
+        <div className="hero-signal-row" aria-label={uiText.heroPanel[language]}>
+          {uiText.heroSignals.map((signal) => (
+            <span key={signal.en}>{signal[language]}</span>
+          ))}
+        </div>
+
         <div className="hero-actions">
           <a className="button-primary" href="#projects">
             {copy.primaryCta}
             <ArrowUpRight size={17} />
           </a>
-          <a className="button-secondary" href="/cv/danila-anikin-cv.pdf?v=3">
+          <a className="button-secondary" href="/cv/danila-anikin-cv.pdf?v=4">
             {copy.secondaryCta}
             <FileDown size={17} />
           </a>
@@ -469,7 +505,7 @@ function HeroShowcase({
       initial={initial}
       animate={animate}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      aria-label={`${visualMode} hero panel`}
+      aria-label={`${visualModes.find((mode) => mode.id === visualMode)?.label[language] ?? visualMode} · ${uiText.heroPanel[language]}`}
     >
       {visualMode === "modern" ? <ModernHeroPanel language={language} reduceMotion={reduceMotion} /> : null}
       {visualMode === "1980s" ? <EightiesHeroPanel reduceMotion={reduceMotion} /> : null}
@@ -495,7 +531,7 @@ function ModernHeroPanel({ language, reduceMotion }: { language: Language; reduc
           <LayoutDashboard size={20} />
           <div>
             <small>{uiText.consoleKicker[language]}</small>
-            <strong>AI / DevOps / Software</strong>
+            <strong>{systemSignals[0].value[language]}</strong>
           </div>
         </div>
         <div className="console-grid">
@@ -557,7 +593,7 @@ function NinetiesHeroPanel({ language }: { language: Language }) {
       </div>
       <div className="directory-links">
         {["AI.htm", "LINUX.htm", "PROJECTS.htm", "CV.pdf"].map((item) => (
-          <a href={item === "CV.pdf" ? "/cv/danila-anikin-cv.pdf?v=3" : "#lab"} key={item}>
+          <a href={item === "CV.pdf" ? "/cv/danila-anikin-cv.pdf?v=4" : "#lab"} key={item}>
             {item}
           </a>
         ))}
@@ -637,7 +673,7 @@ function WindowsOneHeroPanel({ language }: { language: Language }) {
         <div className="win-one-title">DANILA.EXE</div>
         <div className="win-one-icons">
           {["AI", "DEV", "LIN", "CV"].map((item) => (
-            <a href={item === "CV" ? "/cv/danila-anikin-cv.pdf?v=3" : "#lab"} key={item}>
+            <a href={item === "CV" ? "/cv/danila-anikin-cv.pdf?v=4" : "#lab"} key={item}>
               <FileText size={20} />
               {item}
             </a>
@@ -1034,17 +1070,26 @@ function ProjectSection({
           const suiteLinks = (
             project as { stackLinks?: Record<string, string> }
           ).stackLinks;
+          const href = project.href;
+          const linkLabel = href?.includes("github.com/")
+            ? uiText.openRepository[language]
+            : href?.includes("youtube.com/")
+              ? uiText.openChannel[language]
+              : copy.openProject;
           return (
           <motion.div
             className={cn("project-card", `accent-${project.accent}`, suiteLinks && "is-suite")}
+            initial={reduceMotion ? false : { opacity: 0, x: index % 2 === 0 ? -34 : 34, y: 18 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: false, amount: 0.16 }}
             key={project.title}
             whileHover={reduceMotion ? undefined : { y: -5 }}
-            transition={{ duration: 0.2, delay: index * 0.03, ease: "easeOut" }}
+            transition={{ duration: 0.5, delay: (index % 4) * 0.06, ease: "easeOut" }}
           >
-            {!suiteLinks && (
+            {!suiteLinks && href && (
               <a
                 className="card-cover"
-                href={project.href}
+                href={href}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={project.title}
@@ -1056,12 +1101,12 @@ function ProjectSection({
                   <span />
                   <span />
                   <span />
-                  <code>{project.href.replace("https://", "")}</code>
+                  <code>{href ? href.replace("https://", "") : uiText.privateProject[language]}</code>
                 </div>
               )}
               <Image
                 src={project.image}
-                alt={`${project.title} website preview`}
+                alt={`${project.title} — ${uiText.projectPreview[language]}`}
                 width={1440}
                 height={1000}
                 sizes="(max-width: 900px) 100vw, 50vw"
@@ -1084,9 +1129,9 @@ function ProjectSection({
                   ))}
                 </div>
               )}
-              {!suiteLinks && (
+              {!suiteLinks && href && (
                 <div className="preview-badge">
-                  <span>{copy.openProject}</span>
+                  <span>{linkLabel}</span>
                   <ArrowUpRight size={14} />
                 </div>
               )}
@@ -1096,7 +1141,7 @@ function ProjectSection({
               <p className="project-eyebrow">{project.eyebrow[language]}</p>
               <div className="project-title-row">
                 <h3>{project.title}</h3>
-                {!suiteLinks && <ArrowUpRight size={20} />}
+                {!suiteLinks && href && <ArrowUpRight size={20} />}
               </div>
               <p>{project.description[language]}</p>
               <strong>{project.impact[language]}</strong>
@@ -1250,7 +1295,7 @@ function InteractiveCvSection({ language, reduceMotion }: { language: Language; 
               {filter.label[language]}
             </button>
           ))}
-          <a className="button-secondary" href="/cv/danila-anikin-cv.pdf?v=3">
+          <a className="button-secondary" href="/cv/danila-anikin-cv.pdf?v=4">
             {uiText.downloadPdf[language]}
             <FileDown size={16} />
           </a>
@@ -1341,9 +1386,9 @@ function SkillGraphSection({ language, reduceMotion }: { language: Language; red
           <p>{selectedNode.detail[language]}</p>
           <div className="connection-list">
             {selectedNode.links.map((link) => (
-              <span key={link}>
+              <span key={link.en}>
                 <GitBranch size={14} />
-                {link}
+                {link[language]}
               </span>
             ))}
           </div>
@@ -1379,9 +1424,9 @@ function SkillsSection({ copy, language }: { copy: (typeof translations)[Languag
               </div>
               <div className="skill-list">
                 {group.skills.map((skill) => (
-                  <span key={skill}>
+                  <span key={skill.en}>
                     <Check size={14} />
-                    {skill}
+                    {skill[language]}
                   </span>
                 ))}
               </div>
@@ -1458,19 +1503,6 @@ function ContactSection({ copy, language }: { copy: (typeof translations)[Langua
   );
 }
 
-function LogoMark({ large = false }: { large?: boolean }) {
-  return (
-    <span className={cn("logo-mark", large && "large")} aria-hidden="true">
-      <svg viewBox="0 0 96 96" focusable="false">
-        <path className="logo-track" d="M24 73V23h23c17 0 28 10 28 25S64 73 47 73H24Z" />
-        <path className="logo-core" d="M35 62V34h12c10 0 16 5 16 14s-6 14-16 14H35Z" />
-        <path className="logo-signal" d="M54 74 72 22l18 52" />
-        <path className="logo-signal thin" d="M62 58h20" />
-      </svg>
-    </span>
-  );
-}
-
 function Reveal({
   as = "div",
   className,
@@ -1484,17 +1516,19 @@ function Reveal({
   "aria-label"?: string;
 }) {
   const Component = motion[as];
+  const direction = props.id && props.id.length % 2 === 0 ? 1 : -1;
+  const reduceMotion = useReducedMotion();
 
   return (
     <Component
       className={className}
-      initial={{ opacity: 0, y: 34, filter: "blur(10px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduceMotion ? false : { opacity: 0, x: direction * 30, y: 20, filter: "blur(10px)" }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
       // `amount: "some"` (spustí se, jakmile je vidět jakákoli část) místo číselného
       // prahu — sekce vyšší než viewport (např. projects na mobilu ~5500px) by jinak
       // nikdy nedosáhly potřebného % viditelnosti a zůstaly by navždy opacity:0.
       viewport={{ once: false, amount: "some" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
       {...props}
     >
       {children}

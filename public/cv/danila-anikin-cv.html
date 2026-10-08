@@ -18,8 +18,8 @@
         color: #20262e;
         background: #ffffff;
         font-family: Calibri, Carlito, Arial, Helvetica, sans-serif;
-        font-size: 9.2pt;
-        line-height: 1.25;
+        font-size: 8.8pt;
+        line-height: 1.18;
       }
 
       h1,
@@ -68,15 +68,15 @@
         text-transform: uppercase;
         border-bottom: 1px solid #c9cfd8;
         padding-bottom: 2px;
-        margin: 9px 0 4px;
+        margin: 7px 0 3px;
       }
 
       .summary {
-        font-size: 9.5pt;
+        font-size: 9pt;
       }
 
       .skills-row {
-        margin: 2px 0;
+        margin: 1px 0;
       }
 
       .skills-row b {
@@ -86,7 +86,7 @@
       }
 
       .job {
-        margin-top: 5px;
+        margin-top: 3px;
       }
 
       .job-head {
@@ -112,7 +112,7 @@
         color: #5a6472;
         font-size: 9.5pt;
         font-style: italic;
-        margin: 1px 0 2px;
+        margin: 1px 0;
       }
 
       ul {
@@ -121,11 +121,11 @@
       }
 
       li {
-        margin: 1.5px 0;
+        margin: 0.8px 0;
       }
 
       .project-list li {
-        margin: 1.5px 0;
+        margin: 0.8px 0;
       }
 
       .project-list b {
@@ -146,7 +146,7 @@
 
       .project-list .stack {
         color: #5a6472;
-        font-size: 9pt;
+        font-size: 8.5pt;
         font-style: italic;
       }
 
@@ -154,7 +154,7 @@
       .project-list .project-url {
         display: block;
         margin-top: 0;
-        font-size: 8.25pt;
+        font-size: 7.7pt;
       }
 
       .project-list .project-url a {
@@ -193,7 +193,7 @@
       <section>
         <h2>Summary</h2>
         <p class="summary">
-          Full-stack software engineer across the JavaScript / TypeScript ecosystem — React, Vue and Next.js on the front end, Node.js and Express on the back end — combined with hands-on AI / LLM development and cloud infrastructure. Ships end-to-end: a commercial multi-agent AI orchestration platform, SaaS products, Kubernetes / AWS deployments and Android apps. Owns products solo, with scalability and clean architecture as first-order priorities.
+          Full-stack software engineer across the JavaScript / TypeScript ecosystem — React, Vue and Next.js on the front end, Node.js and Express on the back end — combined with hands-on AI / LLM engineering, RAG pipelines and cloud infrastructure. Ships end-to-end: a commercial multi-agent AI orchestration platform, SaaS products, Kubernetes / AWS deployments and Android apps. Works with scoped retrieval, embeddings, LangChain.js and LangGraph.js where they fit the product, while keeping evaluation, safety and clean architecture as first-order priorities.
         </p>
       </section>
 
@@ -202,7 +202,7 @@
         <p class="skills-row"><b>Languages</b>TypeScript, JavaScript (ES6+), C#, Python, Kotlin, SQL, HTML5, CSS3 / SASS, Bash</p>
         <p class="skills-row"><b>Frontend</b>React.js, Next.js (App Router, React Server Components), Vue.js, Redux, Tailwind CSS, shadcn/ui, responsive design, accessibility (a11y)</p>
         <p class="skills-row"><b>Backend</b>Node.js, Express, REST API design, PostgreSQL, Supabase, authentication (JWT), job queues, server-side rendering</p>
-        <p class="skills-row"><b>AI / LLM</b>LLM APIs (OpenAI, Anthropic), AI code generation, prompt engineering, multi-agent orchestration, RAG, embeddings, model training &amp; evaluation</p>
+        <p class="skills-row"><b>AI / LLM</b>LLM APIs (OpenAI, Anthropic), AI code generation, prompt engineering, multi-agent orchestration, RAG pipelines (pgvector / ChromaDB), embeddings, LangChain.js, LangGraph.js, model training &amp; evaluation</p>
         <p class="skills-row"><b>Cloud / DevOps</b>Amazon Web Services (AWS), Kubernetes, Docker, Linux system administration, CI/CD, Vercel, Railway, self-hosted infrastructure (Cloudflare Tunnel, Dokploy, self-hosted Supabase, Traefik), monitoring &amp; observability (Prometheus / Grafana / Loki)</p>
         <p class="skills-row"><b>Mobile</b>Android development (Kotlin, Jetpack Compose, MVVM)</p>
         <p class="skills-row"><b>Testing &amp; Tools</b>Playwright, performance testing, Git, GitHub, monorepo (Turborepo), Agile, scalable architecture</p>
@@ -287,7 +287,7 @@
         <ul class="project-list">
           <li>
             <a class="project-link" href="https://www.ripieno.xyz/"><b>Ripieno</b></a> — Commercial multi-agent AI orchestration platform with an autonomous pipeline that generates working full-stack apps; built an evaluation harness, per-role model selection, and budget controls.
-            <span class="stack">TypeScript, Next.js, Supabase / PostgreSQL, LLM APIs, Railway, Vercel</span>
+            <span class="stack">TypeScript, Next.js, Drizzle / PostgreSQL, pgvector + Voyage embeddings, Claude Agent SDK, Docker, R2</span>
             <span class="project-url"><a href="https://www.ripieno.xyz/">https://www.ripieno.xyz</a></span>
           </li>
           <li>
@@ -331,6 +331,11 @@
             <a class="project-link" href="https://github.com/DanilaAnikin/jarvis"><b>Jarvis</b></a> — Hands-free personal AI agent for Linux: a wake-word voice loop with speech-to-text and streaming speech output, MCP tool servers for shell, browser, filesystem and desktop control, persistent memory, and a safety layer classifying every tool call before it runs.
             <span class="stack">TypeScript, Node.js, Claude Agent SDK, MCP, Zod, Whisper STT, Playwright</span>
             <span class="project-url"><a href="https://github.com/DanilaAnikin/jarvis">https://github.com/DanilaAnikin/jarvis</a></span>
+          </li>
+          <li>
+            <a class="project-link" href="https://github.com/DanilaAnikin/codebase_architecture_visualizer"><b>Codescape</b></a> — Hackathon-built architecture explorer that accepts a public GitHub repository, parses its imports from a single tarball and reveals the dependency graph progressively from the entry point. It highlights hub files, circular dependencies and an optional AI architecture summary.
+            <span class="stack">Next.js, TypeScript, Tailwind, react-force-graph, GitHub tarballs, Anthropic API</span>
+            <span class="project-url"><a href="https://github.com/DanilaAnikin/codebase_architecture_visualizer">https://github.com/DanilaAnikin/codebase_architecture_visualizer</a></span>
           </li>
           <li>
             <a class="project-link" href="https://www.freio.cz/"><b>Freio</b></a> — Exam-prep platform for Czech university entrance tests (SCIO / NSZ): 7 subjects, 1,400 tests and 63,600 questions, timed mock exams with server-side scoring, plus classrooms, school and company licences, and an iOS app. Covered by 396 test files (Playwright + Vitest).
