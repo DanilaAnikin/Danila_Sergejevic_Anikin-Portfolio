@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
+import { languageAlternates, localePath, locales, siteUrl } from "@/content/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const url = "https://anikin.cz";
+  const languages = Object.fromEntries(
+    Object.entries(languageAlternates()).map(([locale, path]) => [locale, `${siteUrl}${path}`]),
+  );
 
-  return [
-    {
-      url,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return locales.map((locale) => ({
+    url: `${siteUrl}${localePath(locale)}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: locale === "en" ? 1 : 0.8,
+    alternates: { languages },
+  }));
 }
