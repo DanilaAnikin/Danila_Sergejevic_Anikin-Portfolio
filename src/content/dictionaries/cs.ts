@@ -13,7 +13,7 @@ export const cs: Dictionary = {
   intro: [
     "Stavím systémy, ve kterých LLM agenti dělají skutečnou práci, a k nim i části, díky kterým je jejich provoz levný a bezpečný: limity útraty, sandboxy, povinné testy a schválení člověkem všude tam, kde by chyba byla drahá.",
     "Většina z toho běží na jednom mini-PC doma, které jsem sám nastavil a sám provozuji. Z něj se vám načetla i tahle stránka.",
-    "Pracuji v Cloudinfrastacku jako softwarový inženýr a vývojář AI řešení a studuji aplikovanou informatiku na Vysoké škole ekonomické v Praze.",
+    "Pracuji v TAXY jako senior full-stack vývojář pro AI a integrace a v Cloudinfrastacku jako softwarový inženýr a vývojář AI řešení. Studuji aplikovanou informatiku na Vysoké škole ekonomické v Praze.",
   ],
   trace: {
     title: "Jak k vám tahle stránka dorazila",
@@ -153,6 +153,11 @@ export const cs: Dictionary = {
     daylink: "Offline-first hlasový asistent pro Android se šifrovanými daty (AES-256-GCM) a API tokeny uloženými v Android Keystore. Moje maturitní práce.",
   },
   experience: {
+    taxy: {
+      role: "Senior full-stack vývojář, AI a integrace",
+      place: "Praha, hybridně",
+      text: "Vývoj od začátku do konce, od návrhu přes backend a frontend až do produkce, s AI agenty v celém cyklu od návrhu po code review a testy. Integrace s externími službami a API třetích stran a technická podpora uživatelů, ze které se poznatky z produkce vracejí rovnou do vývoje.",
+    },
     cloudinfrastack: {
       role: "Softwarový inženýr a vývojář AI řešení",
       place: "Praha, hybridně",
@@ -211,7 +216,7 @@ export const cs: Dictionary = {
   about: [
     "Narodil jsem se v Rusku a od raného dětství žiju v Praze. Ruština a čeština jsou mé rodné jazyky; pracuji i v angličtině a němčině.",
   ],
-  contact: "Jsem otevřený stážím, juniorním pozicím a práci na volné noze v oblasti AI, automatizace a DevOps.",
+  contact: "Beru projekty na volné noze v oblasti AI, integrací, automatizace a DevOps.",
   footer: {
     source: "Zdrojový kód",
     rendered: ({ date, time, cpu, threads, memory, load }) =>

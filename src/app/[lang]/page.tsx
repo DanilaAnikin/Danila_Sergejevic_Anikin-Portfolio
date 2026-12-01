@@ -407,8 +407,11 @@ function personJsonLd(t: Dictionary) {
     alternateName: t.name === person.name ? undefined : t.name,
     url: siteUrl,
     email: `mailto:${person.email}`,
-    jobTitle: t.experience.cloudinfrastack.role,
-    worksFor: { "@type": "Organization", name: "Cloudinfrastack" },
+    jobTitle: t.experience.taxy.role,
+    worksFor: [
+      { "@type": "Organization", name: "TAXY" },
+      { "@type": "Organization", name: "Cloudinfrastack" },
+    ],
     address: { "@type": "PostalAddress", addressLocality: "Prague", addressCountry: "CZ" },
     sameAs: [person.github, person.linkedin, person.instagram],
   };

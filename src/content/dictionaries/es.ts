@@ -13,7 +13,7 @@ export const es: Dictionary = {
   intro: [
     "Construyo sistemas en los que agentes LLM hacen trabajo real, junto con las piezas que hacen que ejecutarlos sea barato y seguro: límites de gasto, sandboxes, pruebas obligatorias y una aprobación humana allí donde un error saldría caro.",
     "Casi todo funciona en un único mini-PC en casa que configuré y opero yo mismo. Esta página también te la ha servido él.",
-    "Trabajo en Cloudinfrastack como ingeniero de software y desarrollador de soluciones de IA, y estudio Informática Aplicada en la Universidad de Economía y Negocios de Praga.",
+    "Trabajo en TAXY como desarrollador full-stack sénior de IA e integraciones, y en Cloudinfrastack como ingeniero de software y desarrollador de soluciones de IA. Estudio Informática Aplicada en la Universidad de Economía y Negocios de Praga.",
   ],
   trace: {
     title: "Cómo te llegó esta página",
@@ -153,6 +153,11 @@ export const es: Dictionary = {
     daylink: "Un asistente de voz offline-first para Android con datos cifrados con AES-256-GCM y tokens de API guardados en el Android Keystore. Mi trabajo de fin de bachillerato.",
   },
   experience: {
+    taxy: {
+      role: "Desarrollador full-stack sénior, IA e integraciones",
+      place: "Praga, híbrido",
+      text: "Desarrollo de principio a fin, del diseño al backend y el frontend hasta producción, con agentes de IA en todo el ciclo, desde el diseño hasta la revisión de código y las pruebas. Integraciones con servicios externos y APIs de terceros, y soporte a usuarios cuyas lecciones de producción vuelven directamente al desarrollo.",
+    },
     cloudinfrastack: {
       role: "Ingeniero de software y desarrollador de soluciones de IA",
       place: "Praga, híbrido",
@@ -211,7 +216,7 @@ export const es: Dictionary = {
   about: [
     "Nací en Rusia y vivo en Praga desde muy pequeño. El ruso y el checo son mis lenguas maternas; también trabajo en inglés y alemán.",
   ],
-  contact: "Estoy abierto a prácticas, puestos junior y trabajo freelance en ingeniería de IA, automatización y DevOps.",
+  contact: "Acepto proyectos freelance de ingeniería de IA, integraciones, automatización y DevOps.",
   footer: {
     source: "Código fuente",
     rendered: ({ date, time, cpu, threads, memory, load }) =>

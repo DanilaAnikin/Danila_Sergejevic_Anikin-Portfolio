@@ -13,7 +13,7 @@ export const en: Dictionary = {
   intro: [
     "I build systems in which LLM agents do real work, together with the parts that keep them cheap and safe to run: spend caps, sandboxes, test gates, and a human approval step wherever a mistake would be expensive.",
     "Most of it runs on one mini-PC at home that I set up and operate myself. It also served you this page.",
-    "I work at Cloudinfrastack as a software engineer and AI solutions developer, and I study Applied Informatics at the Prague University of Economics and Business.",
+    "I work at TAXY as a senior full-stack developer for AI and integrations, and at Cloudinfrastack as a software engineer and AI solutions developer. I study Applied Informatics at the Prague University of Economics and Business.",
   ],
   trace: {
     title: "How this page reached you",
@@ -153,6 +153,11 @@ export const en: Dictionary = {
     daylink: "An offline-first Android voice assistant with AES-256-GCM encrypted data and API tokens kept in the Android Keystore. My secondary-school thesis.",
   },
   experience: {
+    taxy: {
+      role: "Senior Full-Stack Developer, AI and Integrations",
+      place: "Prague, hybrid",
+      text: "Development end to end, from design through back end and front end to production, with AI agents across the whole cycle from design to code review and testing. Integrations with external services and third-party APIs, and user support that feeds what production shows straight back into development.",
+    },
     cloudinfrastack: {
       role: "Software Engineer and AI Solutions Developer",
       place: "Prague, hybrid",
@@ -211,7 +216,7 @@ export const en: Dictionary = {
   about: [
     "Born in Russia, living in Prague since early childhood. Russian and Czech are my native languages; I work in English and German as well.",
   ],
-  contact: "I'm open to internships, junior roles and freelance work in AI engineering, automation and DevOps.",
+  contact: "I take on freelance projects in AI engineering, integrations, automation and DevOps.",
   footer: {
     source: "Source code",
     rendered: ({ date, time, cpu, threads, memory, load }) =>

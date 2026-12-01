@@ -13,7 +13,7 @@ export const de: Dictionary = {
   intro: [
     "Ich baue Systeme, in denen LLM-Agenten echte Arbeit erledigen, und dazu die Teile, die ihren Betrieb günstig und sicher machen: Ausgabenlimits, Sandboxes, Pflichttests und eine Freigabe durch einen Menschen überall dort, wo ein Fehler teuer wäre.",
     "Das meiste läuft auf einem einzigen Mini-PC bei mir zu Hause, den ich selbst eingerichtet habe und betreibe. Auch diese Seite kam von dort.",
-    "Ich arbeite bei Cloudinfrastack als Softwareentwickler und Entwickler von KI-Lösungen und studiere Angewandte Informatik an der Wirtschaftsuniversität Prag.",
+    "Ich arbeite bei TAXY als Senior Full-Stack-Entwickler für KI und Integrationen und bei Cloudinfrastack als Softwareentwickler und Entwickler von KI-Lösungen. Ich studiere Angewandte Informatik an der Wirtschaftsuniversität Prag.",
   ],
   trace: {
     title: "Wie diese Seite zu Ihnen kam",
@@ -153,6 +153,11 @@ export const de: Dictionary = {
     daylink: "Ein Offline-first-Sprachassistent für Android mit AES-256-GCM-verschlüsselten Daten und API-Tokens im Android Keystore. Meine Abschlussarbeit am Gymnasium.",
   },
   experience: {
+    taxy: {
+      role: "Senior Full-Stack-Entwickler, KI und Integrationen",
+      place: "Prag, hybrid",
+      text: "Entwicklung von Anfang bis Ende, vom Design über Backend und Frontend bis in die Produktion, mit KI-Agenten im ganzen Zyklus vom Design bis zu Code-Review und Tests. Integrationen mit externen Diensten und Drittanbieter-APIs sowie Nutzersupport, dessen Erkenntnisse aus der Produktion direkt in die Entwicklung zurückfließen.",
+    },
     cloudinfrastack: {
       role: "Softwareentwickler und Entwickler von KI-Lösungen",
       place: "Prag, hybrid",
@@ -211,7 +216,7 @@ export const de: Dictionary = {
   about: [
     "In Russland geboren, lebe ich seit früher Kindheit in Prag. Russisch und Tschechisch sind meine Muttersprachen; ich arbeite auch auf Englisch und Deutsch.",
   ],
-  contact: "Ich bin offen für Praktika, Junior-Stellen und freiberufliche Arbeit in KI-Engineering, Automatisierung und DevOps.",
+  contact: "Ich übernehme freiberufliche Projekte in KI-Engineering, Integrationen, Automatisierung und DevOps.",
   footer: {
     source: "Quellcode",
     rendered: ({ date, time, cpu, threads, memory, load }) =>

@@ -7,7 +7,7 @@ export const person = {
   linkedin: "https://www.linkedin.com/in/danila-anikin/",
   instagram: "https://instagram.com/danila.s.anikin",
   // Bump ?v= whenever the PDF is regenerated so caches pick up the new file.
-  cv: "/cv/danila-anikin-cv.pdf?v=4",
+  cv: "/cv/danila-anikin-cv.pdf?v=5",
   source: "https://github.com/DanilaAnikin/Danila_Sergejevic_Anikin-Portfolio",
 };
 
@@ -133,6 +133,7 @@ export const indexOrder: IndexId[] = [
 
 /** Months as YYYY-MM; a missing end means the position is current. */
 export const experience: Array<{ id: ExperienceId; org: string; start: string; end?: string }> = [
+  { id: "taxy", org: "TAXY", start: "2026-11" },
   { id: "cloudinfrastack", org: "Cloudinfrastack", start: "2025-04" },
   { id: "outlier", org: "Outlier", start: "2025-03", end: "2025-12" },
   { id: "freelance", org: "Freelance", start: "2023-10", end: "2025-04" },

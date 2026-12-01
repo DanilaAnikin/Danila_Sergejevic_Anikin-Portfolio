@@ -16,7 +16,7 @@ export type IndexId =
 
 export type ProjectId = FeaturedId | IndexId;
 
-export type ExperienceId = "cloudinfrastack" | "outlier" | "freelance" | "frontend" | "ddm";
+export type ExperienceId = "taxy" | "cloudinfrastack" | "outlier" | "freelance" | "frontend" | "ddm";
 
 export type EducationId = "vse" | "gchd";
 
