@@ -3,13 +3,13 @@ import type { Dictionary } from "../types";
 export const fr: Dictionary = {
   name: "Danila Sergejevič Anikin",
   meta: {
-    title: "Danila Sergejevič Anikin, ingénieur logiciel à Prague",
+    title: "Danila Sergejevič Anikin, développeur full-stack senior à Prague",
     description:
-      "Ingénieur logiciel à Prague. Je construis des systèmes à base d'agents LLM, avec plafonds de dépenses, sandboxes et validation humaine, et je les fais tourner sur une infrastructure que j'exploite moi-même.",
+      "Développeur full-stack senior à Prague. Je construis des systèmes à base d'agents LLM, avec plafonds de dépenses, sandboxes et validation humaine, et je les fais tourner sur une infrastructure que j'exploite moi-même.",
   },
   skipLink: "Aller au contenu",
   languageLabel: "Langue",
-  role: "Ingénieur logiciel à Prague",
+  role: "Développeur full-stack senior en IA et intégrations à Prague",
   intro: [
     "Je construis des systèmes dans lesquels des agents LLM font un vrai travail, ainsi que ce qui les rend économiques et sûrs à faire tourner : plafonds de dépenses, sandboxes, tests obligatoires et une validation humaine partout où une erreur coûterait cher.",
     "L'essentiel tourne sur un seul mini-PC chez moi, que j'ai installé et que j'exploite moi-même. C'est aussi lui qui vous a servi cette page.",

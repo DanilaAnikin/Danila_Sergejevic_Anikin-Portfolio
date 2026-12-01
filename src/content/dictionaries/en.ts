@@ -3,13 +3,13 @@ import type { Dictionary } from "../types";
 export const en: Dictionary = {
   name: "Danila Sergejevič Anikin",
   meta: {
-    title: "Danila Sergejevič Anikin, software engineer in Prague",
+    title: "Danila Sergejevič Anikin, senior full-stack developer in Prague",
     description:
-      "Software engineer in Prague. I build LLM agent systems with spend caps, sandboxes and human approval, and run them on infrastructure I operate myself.",
+      "Senior full-stack developer in Prague. I build LLM agent systems with spend caps, sandboxes and human approval, and run them on infrastructure I operate myself.",
   },
   skipLink: "Skip to content",
   languageLabel: "Language",
-  role: "Software engineer in Prague",
+  role: "Senior full-stack developer for AI and integrations in Prague",
   intro: [
     "I build systems in which LLM agents do real work, together with the parts that keep them cheap and safe to run: spend caps, sandboxes, test gates, and a human approval step wherever a mistake would be expensive.",
     "Most of it runs on one mini-PC at home that I set up and operate myself. It also served you this page.",
